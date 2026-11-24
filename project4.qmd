@@ -1,6 +1,6 @@
 ---
 title: "Project 4: Clearview AI"
-subtitle: "last updated: November 5, 2026"
+subtitle: "last updated: November 23, 2026"
 author: "Isaiah Moliga-Puletasi"
 format:
   html:
