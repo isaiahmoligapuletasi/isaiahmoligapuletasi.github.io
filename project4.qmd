@@ -1,0 +1,42 @@
+---
+title: "Project 4: Clearview AI"
+subtitle: "last updated: November 5, 2026"
+author: "Isaiah Moliga-Puletasi"
+format:
+  html:
+    code-fold: true
+    code-tools: true
+execute:
+  warning: false
+  message: false
+---
+
+Explanation:
+
+Data collection is a crucial method in data science; it collects information on who or what becomes the data-subject of analysis. Data collection methods can range from self-inputting names onto a spreadsheet to web scraping dining hall menus. Increasingly however, data collection is being passed onto artificial intelligence models; models who often rely on data scientists or computer programmers to engineer automated data collection. Automated data collection methods promote faster means of inputting, scraping, and collecting larger spreads of data.
+
+In 2020, The New York Times (Kashmir Hill) published an article "The Secretive Company That Might End Privacy as We Know It" (Hill, 2020), surfacing ethical questions around an AI-company Clearview AI, for its role in collecting data on internet images. Simply, Clearview AI automates facial-recognition processes. You upload a picture of some person, Clearview AI then searches through its database to provide related-similar pictures, and links to their digital provenance. Clearview AI's database consists of 3-billion images which its scraped from "Facebook, YouTube, Venmo, and millions of other websites" (Hill, 2020). There are no legal, nor ethical precautions in collecting image-data for Clearview AI. Not too dissimilarly from web scraping in our class, Clearview AI sources image-data rather trivially—though to its own discretion. In other words, the ethical dilemma revolves around: Clearview AI collecting image data without permission from the peoples', or sources' images who it collects from.
+
+4 items:
+
+1. The 11th principle in the Data Values and Principles Manifesto is: protect the privacy and security of individuals represented in our data (Manifesto for Data Practices, 2018). Clearview AI does not protect the privacy and security of the individuals' digital-facial footprints. Firstmost, it collects facial data from scraping—illegally—across larger internet and social platforms (i.e. Facebook, YouTube, Twitter/X). Its data collection method does not require asking individuals (nor the sites who it scrapes from) for their consent, permission broadly, in scraping their data. Furthermore, once a person's facial information is stored in Clearview AI's digital database it stays; Clearview AI does not remove any data from its database, and does not currently have a system for people to request having their information removed. Potentially the biggest breach in privacy and security is Clearview AI's partnership with law enforcement. Through the aforementioned partnership, law enforcement can expedite its search process by uploading photos of individuals in (potential) legal trouble and Clearview AI outputs all facial matches (Hill, 2020).
+
+2. The 9th principle in the Data Values and Principles Manifesto is: Consider carefully the ethical implications of choices we make when using data, and the impacts of our work on individuals and society (Manifesto for Data Practices, 2018). I would argue that Clearview AI loosely practices and considers the ethicality of its data collection and distribution. While the company has attempted to recognize insecurities in its methods (i.e. prompting a potential ability to remove one's facial data), none have been materialized. The company remains financially-backed by investors like Palantir Founder Peter Thiel and the like, who operate companies similarly running unethical data and software practices which threaten security and privacy concerns (Hill, 2020). Additionally, its partnership with law enforcement warps its data system. Clearview AI's database shows a greater bias for data collection of individuals who attract attention from law enforcement (potential racial/identity-related bias). A NYT-writer cites not being in the database at all; Clearview AI dismissed it as a "software bug" (Hill, 2020). Though, Clearview AI has aided law enforcement in solving cases relating to murder, sexual exploitation, and fraud (Hill, 2020).
+
+3. The 7th principle in the Data Values and Principles Manifesto is: Recognize and mitigate bias in ourselves and in the data we use (Manifesto for Data Practices, 2018). I don't think Clearview AI is making any active efforts to mitigate bias in its data method or storage. As repeatedly stated, its data collection efforts violate individual's consent. Additionally, its partnership with law enforcement raises concerns related to identity-related biases in policing systems. Within law enforcement units, Clearview AI is compatible with programs used by augmented-reality glasses (Hill, 2020). As a result, law-enforcement officers can more easily identify everyday individuals walking around in public. The NYT surfaced that Clearview AI could more easily track activists at protests (Hill, 2020). When considering the potential bias associated with police patrolling social-issue related activism, I worry that Clearview AI is not addressing how its software can be used to abet biased-policing. Additionally, when considering how racial-bias in particular has affected data-bias, I caution that tools like augmented-reality glasses (powered by Clearview AI) can easily misidentify or inaccurately flag individuals for crimes/legal trouble they were not involved in.
+
+4. Someone's facial-body information in Clearview AI's database is highly-identifiable. Clearview AI's primary data collection method includes scraping across as many internet sites as it can (without any formal permission from domain owners). Once it's collected someone's facial information, it also tags the internet-source (where the data has been collected from), name (legal, as well as social-media usernames), place of origin/where they currently reside, home address, and plenty of other personal information. There is no anonymity among Clearview AI's database, nor is it guaranteed. ACLU Illinois points out that Clearview AI's data collection method, and further data storage breach the Biometric Information Privacy Act which protects "individual's biometric information" preventing private companies from capturing such information for profit (which Clearview does) (ACLU of Illinois, 2020). Clearview AI's highly-identifiable storage of people is in fact illegal (ACLU of Illinois, 2020). In 2022, Clearview AI and the ACLU settled a lawsuit preventing Clearview AI from collecting data in the state of Illinois and making ground on ensuring Clearview AI abides by privacy legalities statewide (ACLU of Illinois, 2022). 
+
+Summary:
+
+By researching Clearview AI's data collection and storage, I hope to surface high-stake security concerns around data. As engagement with digital platforms grows exponentially, we are constantly uploading; discussing; sharing hundreds to thousands of personal-data information all the time. It is important that we recognize how our data is being collected and utilized, often under our nose. Additionally, this data is being sold off to stakeholders of the state (i.e. law enforcement) and private companies. Our information becomes transactional, allowing large corporations and the state to build up their pockets while our personal-data is being exploited. While all of us are affected by these rather unethical practices of data collection and storage, I argue there's a greater vulnerability for those already disadvantaged by data-bias (i.e. racial, gender, religious, larger identity-related bias). I urge that all of us pay closer attention to the ways we share data online (if we choose to at all), because sometimes it's more visible and available for capture than we think.
+
+References:
+
+ACLU of Illinois. (2020, June 16). Clearview AI and threat to personal privacy. <https://www.aclu-il.org/news/clearview-ai-and-threat-personal-privacy/>
+
+ACLU of Illinois. (2022). In Big Win, Settlement Ensures Clearview AI Complies With Groundbreaking Illinois Biometric Privacy Law. (2022) <https://www.aclu-il.org/big-win-settlement-ensures-clearview-ai-complies-groundbreaking-illinois-biometric-privacy-law/>
+
+Hill, K. (2020, January 18). The secretive company that might end privacy as we know it. The New York Times. <https://www.nytimes.com/2020/01/18/technology/clearview-privacy-facial-recognition.html>
+
+Data Values and Principles manifesto. (2018). <https://datapractices.org/manifesto/>

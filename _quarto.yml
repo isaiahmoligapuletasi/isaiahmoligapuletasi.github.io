@@ -18,6 +18,8 @@ website:
           text: Project 2 - NYT Headline Analysis (1996-2006)
         - href: project3.qmd
           text: Project 3 - Tourism and Weather Analysis
+        - href: project4.qmd
+          text: Project 4 - Clearview AI 
 
 format:
   html:
