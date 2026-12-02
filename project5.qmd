@@ -1,0 +1,80 @@
+---
+title: "Project 5: SQL Analysis of Bay Area Policing Data (2024)"
+subtitle: "last updated: December 4, 2026"
+author: "Isaiah Moliga-Puletasi"
+format:
+  html:
+    code-fold: true
+    code-tools: true
+execute:
+  warning: false
+  message: false
+---
+
+Citation: 
+
+```{r}
+library(RMariaDB)
+```
+
+```{r}
+Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
+
+con_traffic <- DBI::dbConnect(
+  RMariaDB::MariaDB(),
+  dbname = "traffic",
+  host = Sys.getenv("TRAFFIC_HOST"),
+  user = Sys.getenv("TRAFFIC_USER"),
+  password = Sys.getenv("TRAFFIC_PWD")
+
+)
+```
+
+Analysis (Reasoning):
+
+# number of arrests made per location 
+```{sql}
+--| connection: con_traffic
+
+SELECT location,
+       COUNT(*) AS arrest_made
+FROM ca_san_francisco_2020_04_01
+GROUP BY location
+ORDER BY arrest_made DESC 
+LIMIT 0,10;
+```
+
+# number of race and search_basis (reasonings)
+```{sql}
+--| connection: con_traffic
+
+SELECT subject_race,
+       search_basis,
+       COUNT(*) AS n_search_basis
+FROM ca_oakland_2020_04_01
+WHERE search_basis IS NOT NULL 
+GROUP BY subject_race, search_basis
+HAVING search_basis != 'other'
+ORDER BY subject_race, n_search_basis DESC
+```
+
+/ A little unclear as to who falls under 'other' race; demographic (* could mention) varies so perhaps numbers are skewed?
+
+# use of force; reason_for_stop?; type of vehicle; race again; arrest made based on reason for stop or something -> what leads to an arrest? 
+```{sql}
+--| connection: con_traffic
+
+SELECT *
+FROM ca_san_jose_2020_04_01
+```
+
+
+<!-- ```{sql}
+--| connection: con_traffic
+
+SELECT subject_race,
+      COUNT(*) AS arrest_made
+FROM ca_san_francisco_2020_04_01
+GROUP BY subject_race
+LIMIT 0,10;
+``` -->
