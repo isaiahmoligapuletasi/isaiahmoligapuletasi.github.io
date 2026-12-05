@@ -1,5 +1,5 @@
 ---
-title: "Project 5: SQL Analysis of Bay Area Policing Data (2024)"
+title: "Project 5: SQL Analysis of Bay Area Policing Data (2020)"
 subtitle: "last updated: December 4, 2026"
 author: "Isaiah Moliga-Puletasi"
 format:
@@ -11,13 +11,24 @@ execute:
   message: false
 ---
 
-Citation: 
+Data Source: The data come from the [Stanford Open Policing Project](https://openpolicing.stanford.edu/).
+
+Data Reference: Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. "A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States." Nature Human Behaviour, 1-10.
+
+
+Analysis: I will analyze 2020 policing data trends across Bay Area regions: San Francisco, San Jose, and Oakland. I am particularly interested in researching trends in police arrests and searches, particularly across geography, time, and race. I will clean/prepare data using SQL and visualize two tables using ggplots in R. I have organized my data analysis according to my aforementioned research interests across the listed Bay Area cities.
 
 ```{r}
+#| echo: false
+
 library(RMariaDB)
+library(tidyverse)
 ```
 
 ```{r}
+#| echo: false
+
+
 Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
 
 con_traffic <- DBI::dbConnect(
@@ -30,23 +41,59 @@ con_traffic <- DBI::dbConnect(
 )
 ```
 
-Analysis (Reasoning):
-
-# number of arrests made per location 
+# 1. # of arrests across San Francisco streets
 ```{sql}
 --| connection: con_traffic
+--| code-fold: false
 
 SELECT location,
        COUNT(*) AS arrest_made
 FROM ca_san_francisco_2020_04_01
+WHERE arrest_made
 GROUP BY location
 ORDER BY arrest_made DESC 
-LIMIT 0,10;
 ```
 
-# number of race and search_basis (reasonings)
+I queried the San Francisco data table, selecting information on # of arrests made per various San Francisco street locations. I ordered # of arrest_made in a descending; the table's results display the top ten greatest # of arrest_made per various San Francisco streets. The greatest # of arrests made was on 16th/Mission. 
+
+# 2. # of police stops per hour of day in San Jose
 ```{sql}
 --| connection: con_traffic
+--| max.print: -1
+--| output.var: police_stop_san_jose
+--| code-fold: false
+
+SELECT HOUR(time) AS hour_of_day,
+       COUNT(*) AS n_stop
+FROM ca_san_jose_2020_04_01
+WHERE time IS NOT NULL
+GROUP BY HOUR(time) 
+ORDER BY hour_of_day
+```
+
+```{r}
+police_stop_san_jose |>
+  ggplot(aes(x = hour_of_day, y = n_stop)) +
+  geom_line() +
+  geom_point() +
+  scale_x_continuous(breaks = 0:23) +
+  scale_y_continuous(breaks = seq(0, 14000, 2000)) + 
+  annotate("text", x = 19, y = 14000, label = "Highest # of police stops: 10PM", vjust = -.25) + 
+  annotate("point", x = 22, y = 13890, color = "red", size = 1) + 
+  labs(
+    title = "# of police stops per hour of day in San Jose",
+    y = "# of stops",
+    x = "hour"
+  )
+```
+
+I queried the San Jose data table, selecting information on # of police stops per hour of day. Excluding policing stops that had no time, a majority police stops occurred at night. The highest # of stops was at the 22nd hour (10pm): 13890 stops; second highest # was at the 23rd hour (11pm): 13670. The lowest # of stops was at the 5th hour (5am): 691 stops. 
+
+# 3. # of searches and search-basis per racial group in Oakland
+```{sql}
+--| connection: con_traffic
+--| output.var: search_basis_oakland
+--| code-fold: false
 
 SELECT subject_race,
        search_basis,
@@ -58,23 +105,18 @@ HAVING search_basis != 'other'
 ORDER BY subject_race, n_search_basis DESC
 ```
 
-/ A little unclear as to who falls under 'other' race; demographic (* could mention) varies so perhaps numbers are skewed?
-
-# use of force; reason_for_stop?; type of vehicle; race again; arrest made based on reason for stop or something -> what leads to an arrest? 
-```{sql}
---| connection: con_traffic
-
-SELECT *
-FROM ca_san_jose_2020_04_01
+```{r}
+search_basis_oakland |>
+   ggplot(aes(x = subject_race, y = n_search_basis)) +
+   geom_col(fill = "black") + 
+   facet_wrap(~ search_basis) + 
+   scale_x_discrete(labels = scales::label_wrap(10)) +
+   labs (
+    title = "# of searches and search-basis per race in Oakland",
+    y = "# of searches",
+    x = "")
 ```
 
+I queried the Oakland data table, selecting information on # searches and search-basis (within searches) based on reported racial groups in Oakland. The two search basis were consent and probable clause. Consensual searches are voluntary-based, probable clause searches do not require consent and are conducted upon officer's suspicion. Black people reported the highest # of searches across consent and probable cause searches, 700 and 8932 respectively. The other racial group (anyone who is not classified as an existing racial group in Oakland's data) reported the lowest # of searches, 220 and 14 respectively. 
 
-<!-- ```{sql}
---| connection: con_traffic
-
-SELECT subject_race,
-      COUNT(*) AS arrest_made
-FROM ca_san_francisco_2020_04_01
-GROUP BY subject_race
-LIMIT 0,10;
-``` -->
+Conclusion: Using SQL and R, I created one SQL table and two ggplots to represent policing trends across selected Bay Area regions. From my analysis, I concluded that in 2020: 16th/Mission in San Francisco reported the highest # of arrests made; the highest # of police stops in San Jose was at 10pm; Black people in Oakland reported the highest # of searches across both search-basis in Oakland. My analysis was done thoughtfully, though with respect to available data; my conclusions are not end alls and open to review.

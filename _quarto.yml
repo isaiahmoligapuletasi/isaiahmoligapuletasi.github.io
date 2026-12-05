@@ -20,6 +20,8 @@ website:
           text: Project 3 - Tourism and Weather Analysis
         - href: project4.qmd
           text: Project 4 - Clearview AI 
+        - href: project5.qmd
+          text: Project 5 - SQL Analysis of Bay Area Policing Data (2020)
 
 format:
   html:
