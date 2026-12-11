@@ -22,6 +22,8 @@ website:
           text: Project 4 - Clearview AI 
         - href: project5.qmd
           text: Project 5 - SQL Analysis of Bay Area Policing Data (2020)
+        - href: project6.qmd
+          text: Project 6 - Presentation
 
 format:
   html:

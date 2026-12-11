@@ -4,7 +4,7 @@
     "href": "dataviz.html",
     "title": "Agricultural Production Statistics in New Zealand: Total number of sheep in New Zealand (1935-2024)",
     "section": "",
-    "text": "Citation: This dataset comes from TidyTuesday’s 2-17-26 weekly data challenge, Agricultural Production Statistics in New Zealand, curated by Jen Richmond. The data is dervied from Figure.NZ.\nDescription: The Agricultural Production Statistics in New Zealand dataset provides quantitative information on New Zealand’s agricultural systems. By collecting agricultural data in New Zealand, we can see the human-agriculture relations that arise over time. This dataset is particulary interested in the decline of sheep populations relative to humans over.\n\nlibrary(tidyverse)\n\ndataset &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-02-17/dataset.csv')\n\nnew_dataset &lt;- dataset |&gt;\n    dplyr::filter(measure == \"Total Sheep\") |&gt;\n    dplyr::select(year_ended_june, measure, value)\n\nnew_dataset |&gt; \n    ggplot(aes(x = year_ended_june, y = value)) +\n    geom_line() + \n    labs(\n        title = \"Total number of sheep in New Zealand (1935-2024)\",\n        x = \"Year\",\n        y = \"\"\n    )"
+    "text": "title: “Project 5: SQL Analysis of Bay Area Policing Data (2020)” subtitle: “last updated: December 4, 2026” author: “Isaiah Moliga-Puletasi” format: html: code-fold: true code-tools: true execute: warning: false message: false\nCitation: This dataset comes from TidyTuesday’s 2-17-26 weekly data challenge, Agricultural Production Statistics in New Zealand, curated by Jen Richmond. The data is dervied from Figure.NZ.\nDescription: The Agricultural Production Statistics in New Zealand dataset provides quantitative information on New Zealand’s agricultural systems. By collecting agricultural data in New Zealand, we can see the human-agriculture relations that arise over time. This dataset is particulary interested in the decline of sheep populations relative to humans over.\n\n\nCode\nlibrary(tidyverse)\n\ndataset &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-02-17/dataset.csv')\n\nnew_dataset &lt;- dataset |&gt;\n    dplyr::filter(measure == \"Total Sheep\") |&gt;\n    dplyr::select(year_ended_june, measure, value)\n\nnew_dataset |&gt; \n    ggplot(aes(x = year_ended_june, y = value)) +\n    geom_line() + \n    labs(\n        title = \"Total number of sheep in New Zealand (1935-2024)\",\n        x = \"Year\",\n        y = \"\"\n    )\n\n\n\n\n\n\n\n\n\nDescription: This graph displays yearly trends in # of sheep in New Zealand from 1935-2024. The greatest # of sheep in New Zealand was 70,301,461 in 1982; the lowest # of sheep in New Zealand was 23,583,001 in 2024. Since 1982, the # of sheep in New Zealand has greatily decreased."
   },
   {
     "objectID": "index.html",
@@ -75,5 +75,124 @@
     "title": "Project 5: SQL Analysis of Bay Area Policing Data (2020)",
     "section": "of search basis by race in Oakland",
     "text": "of search basis by race in Oakland\n\n\nCode\nSELECT subject_race,\n       search_basis,\n       COUNT(*) AS n_search_basis\nFROM ca_oakland_2020_04_01\nWHERE search_basis IS NOT NULL \nGROUP BY subject_race, search_basis\nHAVING search_basis != 'other'\nORDER BY subject_race, n_search_basis DESC\nLIMIT 0,10;\n\n\n\n\nCode\nsearch_basis_oakland |&gt;\n   ggplot(aes(x = subject_race, y = n_search_basis)) +\n   geom_col(fill = \"black\") + \n   facet_wrap(~ search_basis) + \n   scale_x_discrete(labels = scales::label_wrap(10)) +\n   labs (\n    title = \"# of searches and search-basis per race in Oakland\",\n    y = \"# of searches\",\n    x = \"\")"
+  },
+  {
+    "objectID": "project6.html",
+    "href": "project6.html",
+    "title": "Isaiah Moliga-Puletasi",
+    "section": "",
+    "text": "library(RMariaDB)\n\n\nSys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)\ncon_air &lt;- DBI::dbConnect(\nRMariaDB::MariaDB(),\ndbname = \"airlines\",\nhost = \"mdsr.crcbo51tmesf.us-east-2.rds.amazonaws.com\",\nuser = Sys.getenv(\"MDSR_USER\"),\npassword = Sys.getenv(\"MDSR_PWD\")\n)\n\n\nSELECT carrier,\n       flight\nFROM flights\nWHERE origin in (\"LAX\", \"JFK\") AND year = 2014 AND month = 10 and day = 26\nGROUP BY carrier, flight\nLIMIT 10;\n\n\nDisplaying records 1 - 10\n\n\ncarrier\nflight\n\n\n\n\nAA\n1\n\n\nAA\n2\n\n\nAA\n3\n\n\nAA\n4\n\n\nAA\n9\n\n\nAA\n10\n\n\nAA\n12\n\n\nAA\n15\n\n\nAA\n19\n\n\nAA\n21\n\n\n\n\n\n\nSELECT *\nFROM flights\nLIMIT 10;\n\n\nDisplaying records 1 - 10\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nyear\nmonth\nday\ndep_time\nsched_dep_time\ndep_delay\narr_time\nsched_arr_time\narr_delay\ncarrier\ntailnum\nflight\norigin\ndest\nair_time\ndistance\ncancelled\ndiverted\nhour\nminute\ntime_hour\n\n\n\n\n2013\n10\n1\n2\n10\n-8\n453\n505\n-12\nAA\nN201AA\n2400\nLAX\nDFW\n149\n1235\n0\n0\n0\n10\n2013-10-01 00:10:00\n\n\n2013\n10\n1\n4\n2359\n5\n730\n729\n1\nFL\nN344AT\n710\nSFO\nATL\n247\n2139\n0\n0\n23\n59\n2013-10-01 23:59:00\n\n\n2013\n10\n1\n11\n15\n-4\n528\n530\n-2\nAA\nN3KMAA\n1052\nSFO\nDFW\n182\n1464\n0\n0\n0\n15\n2013-10-01 00:15:00\n\n\n2013\n10\n1\n14\n2355\n19\n544\n540\n4\nAA\nN3ENAA\n2392\nSEA\nORD\n191\n1721\n0\n0\n23\n55\n2013-10-01 23:55:00\n\n\n2013\n10\n1\n16\n17\n-1\n515\n525\n-10\nUA\nN38473\n1614\nLAX\nIAH\n157\n1379\n0\n0\n0\n17\n2013-10-01 00:17:00\n\n\n2013\n10\n1\n22\n20\n2\n552\n554\n-2\nUA\nN458UA\n291\nSFO\nIAH\n188\n1635\n0\n0\n0\n20\n2013-10-01 00:20:00\n\n\n2013\n10\n1\n29\n35\n-6\n808\n816\n-8\nUS\nN551UW\n436\nLAX\nCLT\n256\n2125\n0\n0\n0\n35\n2013-10-01 00:35:00\n\n\n2013\n10\n1\n29\n35\n-6\n449\n458\n-9\nAS\nN402AS\n108\nANC\nSEA\n181\n1448\n0\n0\n0\n35\n2013-10-01 00:35:00\n\n\n2013\n10\n1\n31\n30\n1\n519\n538\n-19\nDL\nN596NW\n1896\nSEA\nMSP\n147\n1399\n0\n0\n0\n30\n2013-10-01 00:30:00\n\n\n2013\n10\n1\n32\n33\n-1\n557\n606\n-9\nDL\nN1402A\n687\nLAX\nMSP\n183\n1535\n0\n0\n0\n33\n2013-10-01 00:33:00"
+  },
+  {
+    "objectID": "test.html",
+    "href": "test.html",
+    "title": "Isaiah Moliga-Puletasi",
+    "section": "",
+    "text": "&lt;!–\n\nlibrary(RMariaDB)\n\n\nSys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)\ncon_air &lt;- DBI::dbConnect(\nRMariaDB::MariaDB(),\ndbname = \"airlines\",\nhost = \"mdsr.crcbo51tmesf.us-east-2.rds.amazonaws.com\",\nuser = Sys.getenv(\"MDSR_USER\"),\npassword = Sys.getenv(\"MDSR_PWD\")\n)\n\n\nSELECT *\nFROM airlines\nLIMIT 10;"
+  },
+  {
+    "objectID": "project6.html#section",
+    "href": "project6.html#section",
+    "title": "Fall 26 DS Recap",
+    "section": "",
+    "text": "Project 1: Tidy Tuesday Analysis"
+  },
+  {
+    "objectID": "project6.html#searches-by-race-and-search-basis",
+    "href": "project6.html#searches-by-race-and-search-basis",
+    "title": "Fall 26 DS Recap",
+    "section": "Searches by race and search basis",
+    "text": "Searches by race and search basis"
+  },
+  {
+    "objectID": "project6.html#the-code",
+    "href": "project6.html#the-code",
+    "title": "Fall 26 DS Recap",
+    "section": "The code",
+    "text": "The code\n\nSELECT subject_race,\n       search_basis,\n       COUNT(*) AS n_search_basis\nFROM ca_oakland_2020_04_01\nWHERE search_basis IS NOT NULL\n  AND search_basis != 'other'\nGROUP BY subject_race, search_basis\nORDER BY subject_race, n_search_basis DESC\n\n\nsearch_basis_oakland |&gt;\n  ggplot(aes(x = subject_race, y = n_search_basis)) +\n  geom_col(fill = \"black\") +\n  facet_wrap(~ search_basis) +\n  scale_x_discrete(labels = scales::label_wrap(10)) +\n  labs(y = \"# of searches\", x = \"\") +\n  theme_gray(base_size = 16)"
+  },
+  {
+    "objectID": "project6.html#of-searches-and-search-basis-per-racial-group-in-oakland",
+    "href": "project6.html#of-searches-and-search-basis-per-racial-group-in-oakland",
+    "title": "Fall 26 DS Recap",
+    "section": "# of searches and search-basis per racial group in Oakland",
+    "text": "# of searches and search-basis per racial group in Oakland"
+  },
+  {
+    "objectID": "project6.html#code",
+    "href": "project6.html#code",
+    "title": "Fall 26 DS Recap",
+    "section": "Code",
+    "text": "Code\nR (data cleaning and ggplot)\n\ndataset &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-02-17/dataset.csv')\n\nnew_dataset &lt;- dataset |&gt;\n    dplyr::filter(measure == \"Total Sheep\") |&gt;\n    dplyr::select(year_ended_june, measure, value)\nnew_dataset |&gt; \n    ggplot(aes(x = year_ended_june, y = value)) +\n    geom_line() + \n    labs(\n        x = \"Year\",\n        y = \"\"\n    )"
+  },
+  {
+    "objectID": "project6.html#project-5-sql-analysis-of-bay-area-policing-data-2020",
+    "href": "project6.html#project-5-sql-analysis-of-bay-area-policing-data-2020",
+    "title": "Fall 26 DS Recap",
+    "section": "Project 5: SQL Analysis of Bay Area Policing Data (2020)",
+    "text": "Project 5: SQL Analysis of Bay Area Policing Data (2020)"
+  },
+  {
+    "objectID": "project6.html#sql-analysis-of-bay-area-policing-data-2020",
+    "href": "project6.html#sql-analysis-of-bay-area-policing-data-2020",
+    "title": "Fall 26 DS Recap",
+    "section": "SQL Analysis of Bay Area Policing Data (2020)",
+    "text": "SQL Analysis of Bay Area Policing Data (2020)"
+  },
+  {
+    "objectID": "project6.html#total-number-of-sheep-in-new-zealand-1935-2024",
+    "href": "project6.html#total-number-of-sheep-in-new-zealand-1935-2024",
+    "title": "Fall 26 DS Recap",
+    "section": "Total number of sheep in New Zealand (1935-2024)",
+    "text": "Total number of sheep in New Zealand (1935-2024)\n\n\nDescription: This graph shows yearly trends in the number of sheep in New Zealand from 1935 to 2024. The count peaked at 70,301,461 in 1982 and was lowest at 23,583,001 in 2024. Since 1982, the number of sheep has greatly decreased."
+  },
+  {
+    "objectID": "project6.html#section-1",
+    "href": "project6.html#section-1",
+    "title": "Fall 26 DS Recap",
+    "section": "",
+    "text": "Project 3: NYT Headline Analysis (1996-2006)"
+  },
+  {
+    "objectID": "project6.html#section-2",
+    "href": "project6.html#section-2",
+    "title": "Fall 26 DS Recap",
+    "section": "",
+    "text": "Project 5: SQL Analysis of Bay Area Policing Data (2020)"
+  },
+  {
+    "objectID": "project6.html#number-of-searches-and-search-basis-per-racial-group-in-oakland",
+    "href": "project6.html#number-of-searches-and-search-basis-per-racial-group-in-oakland",
+    "title": "Fall 26 DS Recap",
+    "section": "Number of searches and search-basis per racial group in Oakland",
+    "text": "Number of searches and search-basis per racial group in Oakland\n\n\nDescription: Black people reported the highest # of searches across consent and probable cause searches, 700 and 8932 respectively. The other racial group (anyone who is not classified as an existing racial group in Oakland’s data) reported the lowest # of searches, 220 and 14 respectively."
+  },
+  {
+    "objectID": "project6.html#code-1",
+    "href": "project6.html#code-1",
+    "title": "Fall 26 DS Recap",
+    "section": "Code",
+    "text": "Code\nR (Shiny app)\nlibrary(shiny)\nlibrary(tidyverse)\nlibrary(RTextTools)\nlibrary(lubridate)\n\ndata(NYTimes)\n\nheadlines &lt;- NYTimes |&gt;\n  mutate(Year = year(dmy(Date))) |&gt;\n  select(Year, Title)\n\nui &lt;- fluidPage(\n  sidebarLayout(\n    sidebarPanel(\n      textInput(\n        inputId = \"text\",\n        label = \"Enter one or more word (separated by comma)\"\n      )\n    ),\n    mainPanel(\n      plotOutput(\"wordPlot\")\n    )\n  )\n)\n\nserver &lt;- function(input, output) {\n\n  words &lt;- reactive({\n    w &lt;- str_split_1(str_to_lower(input$text), \"[,\\\\s]+\")\n    unique(w[w != \"\"])\n  })\n\n  word_counts &lt;- reactive({\n    req(length(words()) &gt; 0)\n\n    map(words(), \\(w) {\n      pattern &lt;- regex(paste0(\"\\\\b\", str_escape(w), \"\\\\b\"), ignore_case = TRUE)\n\n      headlines |&gt;\n        group_by(Year) |&gt;\n        summarize(count = sum(str_detect(Title, pattern), na.rm = TRUE)) |&gt;\n        mutate(Word = w)\n    }) |&gt;\n      list_rbind()\n  })\n\n  output$wordPlot &lt;- renderPlot({\n    word_counts() |&gt;\n      ggplot(aes(x = Year, y = count, color = Word)) +\n      geom_line() +\n      scale_x_continuous(breaks = seq(1996, 2006, by = 1))+\n      labs(x = \"Year\", y = \"Count\") \n  })\n}\n\nshinyApp(ui = ui, server = server)"
+  },
+  {
+    "objectID": "project6.html#occurrence-of-words-in-nyt-headlines-1996-2006",
+    "href": "project6.html#occurrence-of-words-in-nyt-headlines-1996-2006",
+    "title": "Fall 26 DS Recap",
+    "section": "Occurrence of words in NYT headlines (1996-2006)",
+    "text": "Occurrence of words in NYT headlines (1996-2006)"
+  },
+  {
+    "objectID": "project6.html#code-2",
+    "href": "project6.html#code-2",
+    "title": "Fall 26 DS Recap",
+    "section": "Code",
+    "text": "Code\nSQL\n\nSELECT subject_race,\n       search_basis,\n       COUNT(*) AS n_search_basis\nFROM ca_oakland_2020_04_01\nWHERE search_basis IS NOT NULL\n  AND search_basis != 'other'\nGROUP BY subject_race, search_basis\nORDER BY subject_race, n_search_basis DESC\n\nR (ggplot)\n\nsearch_basis_oakland |&gt;\n  ggplot(aes(x = subject_race, y = n_search_basis)) +\n  geom_col(fill = \"black\") +\n  facet_wrap(~ search_basis) +\n  scale_x_discrete(labels = scales::label_wrap(10)) +\n  labs(y = \"# of searches\", x = \"\") +\n  theme_gray(base_size = 16)"
+  },
+  {
+    "objectID": "project6.html#section-3",
+    "href": "project6.html#section-3",
+    "title": "Fall 26 DS Recap",
+    "section": "",
+    "text": "Project 5: SQL Analysis of Bay Area Policing Data (2020)"
   }
 ]

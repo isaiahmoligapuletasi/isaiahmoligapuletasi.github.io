@@ -13,6 +13,7 @@ execute:
 
 Citation: This dataset was compiled by Professor of Political Science Amber E. Boydstun at the University of California Davis. You can access access the dataset [here](https://www.amber-boydstun.com/supplementary-information-for-making-the-news.html); Professor Boydstun also provides a handbook to the data [here](https://www.amber-boydstun.com/uploads/1/0/6/5/106535199/nyt_front_page_policy_agendas_codebook.pdf).
 
+
 ```{r}
 #| fold: true
 

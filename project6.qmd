@@ -1,0 +1,211 @@
+---
+title: "Fall 26 DS Recap"
+author: "Isaiah Moliga-Puletasi"
+subtitle: "Friday December 11"
+format:
+  revealjs:
+    scrollable: true
+    slide-number: true
+    show-slide-number: all
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| echo: false
+
+library(RMariaDB)
+library(tidyverse)
+```
+
+```{r}
+#| echo: false
+
+Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
+
+con_traffic <- DBI::dbConnect(
+  RMariaDB::MariaDB(),
+  dbname = "traffic",
+  host = Sys.getenv("TRAFFIC_HOST"),
+  user = Sys.getenv("TRAFFIC_USER"),
+  password = Sys.getenv("TRAFFIC_PWD")
+
+)
+```
+
+```{r}
+#| label: sheep-data
+#| include: false
+
+dataset <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-02-17/dataset.csv')
+
+new_dataset <- dataset |>
+    dplyr::filter(measure == "Total Sheep") |>
+    dplyr::select(year_ended_june, measure, value)
+```
+
+```{sql}
+--| label: search-query
+--| connection: con_traffic
+--| output.var: "search_basis_oakland"
+--| include: false
+
+SELECT subject_race,
+       search_basis,
+       COUNT(*) AS n_search_basis
+FROM ca_oakland_2020_04_01
+WHERE search_basis IS NOT NULL
+  AND search_basis != 'other'
+GROUP BY subject_race, search_basis
+ORDER BY subject_race, n_search_basis DESC
+```
+
+## {.center}
+::: {style="text-align: center; font-size: 1.5em;"}
+Project 1: Tidy Tuesday Analysis
+:::
+
+## [Total number of sheep in New Zealand (1935-2024)]{style="font-size: 0.6em;"}
+
+```{r}
+#| label: sheep-plot
+#| echo: false
+#| fig-width: 9.5
+#| fig-height: 4.5
+#| out-width: "100%"
+
+new_dataset |> 
+    ggplot(aes(x = year_ended_june, y = value)) +
+    geom_line() + 
+    labs(
+        x = "Year",
+        y = ""
+    )
+```
+
+::: {style="font-size: 0.6em;"}
+**Description:** This graph shows yearly trends in the number of sheep in New Zealand from 1935 to 2024. The count peaked at 70,301,461 in 1982 and was lowest at 23,583,001 in 2024. Since 1982, the number of sheep has greatly decreased.
+:::
+
+## Code
+R (data cleaning and ggplot)
+```{r}
+#| ref.label: ["sheep-data", "sheep-plot"]
+#| eval: false
+```
+
+## {.center}
+::: {style="text-align: center; font-size: 1.5em;"}
+Project 3: NYT Headline Analysis (1996-2006)
+:::
+
+##
+
+<iframe width="100%" height="550" src="https://isaiahmoligapuletasi.shinyapps.io/nytapp/" title="NYT headline search" data-external="1"></iframe>
+
+## Code
+R (Shiny app)
+
+```r
+library(shiny)
+library(tidyverse)
+library(RTextTools)
+library(lubridate)
+
+data(NYTimes)
+
+headlines <- NYTimes |>
+  mutate(Year = year(dmy(Date))) |>
+  select(Year, Title)
+
+ui <- fluidPage(
+  sidebarLayout(
+    sidebarPanel(
+      textInput(
+        inputId = "text",
+        label = "Enter one or more word (separated by comma)"
+      )
+    ),
+    mainPanel(
+      plotOutput("wordPlot")
+    )
+  )
+)
+
+server <- function(input, output) {
+
+  words <- reactive({
+    w <- str_split_1(str_to_lower(input$text), "[,\\s]+")
+    unique(w[w != ""])
+  })
+
+  word_counts <- reactive({
+    req(length(words()) > 0)
+
+    map(words(), \(w) {
+      pattern <- regex(paste0("\\b", str_escape(w), "\\b"), ignore_case = TRUE)
+
+      headlines |>
+        group_by(Year) |>
+        summarize(count = sum(str_detect(Title, pattern), na.rm = TRUE)) |>
+        mutate(Word = w)
+    }) |>
+      list_rbind()
+  })
+
+  output$wordPlot <- renderPlot({
+    word_counts() |>
+      ggplot(aes(x = Year, y = count, color = Word)) +
+      geom_line() +
+      scale_x_continuous(breaks = seq(1996, 2006, by = 1))+
+      labs(x = "Year", y = "Count") 
+  })
+}
+
+shinyApp(ui = ui, server = server)
+```
+
+## {.center}
+::: {style="text-align: center; font-size: 1.5em;"}
+Project 5: SQL Analysis of Bay Area Policing Data (2020)
+:::
+
+## [Number of searches and search-basis per racial group in Oakland]{style="font-size: 0.5em;"}
+
+```{r}
+#| label: search-plot
+#| echo: false
+#| fig-width: 10
+#| fig-height: 6
+#| out-width: "100%"
+
+search_basis_oakland |>
+  ggplot(aes(x = subject_race, y = n_search_basis)) +
+  geom_col(fill = "black") +
+  facet_wrap(~ search_basis) +
+  scale_x_discrete(labels = scales::label_wrap(10)) +
+  labs(y = "# of searches", x = "") +
+  theme_gray(base_size = 16)
+```
+
+
+::: {style="font-size: 0.6em;"}
+**Description:** Black people reported the highest # of searches across consent and probable cause searches, 700 and 8932 respectively. The other racial group (anyone who is not classified as an existing racial group in Oakland’s data) reported the lowest # of searches, 220 and 14 respectively.
+:::
+
+
+## Code
+SQL
+```{sql}
+--| ref.label: "search-query"
+--| eval: false
+```
+
+R (ggplot)
+```{r}
+#| ref.label: "search-plot"
+#| eval: false
+```
