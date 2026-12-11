@@ -99,7 +99,7 @@ R (data cleaning and ggplot)
 
 ## {.center}
 ::: {style="text-align: center; font-size: 1.5em;"}
-Project 3: NYT Headline Analysis (1996-2006)
+Project 2: NYT Headline Analysis (1996-2006)
 :::
 
 ##
@@ -193,7 +193,7 @@ search_basis_oakland |>
 
 
 ::: {style="font-size: 0.6em;"}
-**Description:** Black people reported the highest # of searches across consent and probable cause searches, 700 and 8932 respectively. The other racial group (anyone who is not classified as an existing racial group in Oakland’s data) reported the lowest # of searches, 220 and 14 respectively.
+**Description:** Black people reported the highest # of searches across consent and probable cause searches, 700 and 8932 respectively. The other racial group (anyone who is not classified as an existing racial group in Oakland’s data) reported the lowest # of searches, 14 and 220 respectively.
 :::
 
 
