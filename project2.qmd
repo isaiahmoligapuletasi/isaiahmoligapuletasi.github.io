@@ -1,6 +1,6 @@
 ---
 title: "Project 2: NYT Headline Analysis (1996-2006)"
-subtitle: "last updated: October 13, 2026"
+subtitle: "last updated: December 18, 2026"
 author: "Isaiah Moliga-Puletasi"
 format:
   html:
@@ -13,6 +13,7 @@ execute:
 
 Citation: This dataset was compiled by Professor of Political Science Amber E. Boydstun at the University of California Davis. You can access access the dataset [here](https://www.amber-boydstun.com/supplementary-information-for-making-the-news.html); Professor Boydstun also provides a handbook to the data [here](https://www.amber-boydstun.com/uploads/1/0/6/5/106535199/nyt_front_page_policy_agendas_codebook.pdf).
 
+This dataset records the headlines of the articles published from 1996-2006 in the New York Times. There is further information taxonomizing headlines' topic codes, though this is project is more concerned in exploring trends in headline themes over the time period (using headlines' strings).
 
 ```{r}
 #| fold: true

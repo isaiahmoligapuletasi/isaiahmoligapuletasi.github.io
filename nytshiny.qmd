@@ -1,0 +1,21 @@
+---
+title: "(Shiny) NYT Headline Analysis (1996-2006)"
+subtitle: "last updated: December 18, 2026"
+author: "Isaiah Moliga-Puletasi"
+format:
+  html:
+    code-fold: true
+    code-tools: true
+execute:
+  warning: false
+  message: false
+---
+
+This interactive Shiny app allows users to view the # of occurences of a given word in NYT headlines from 1996-2006. The # count (y-axis) will fluctuate depending on the # of occurences of a word; no occurences will result in a flat line at 0. 
+
+This dataset was compiled by Professor of Political Science Amber E. Boydstun at the University of California Davis. You can access access the dataset [here](https://www.amber-boydstun.com/supplementary-information-for-making-the-news.html); Professor Boydstun also provides a handbook to the data [here](https://www.amber-boydstun.com/uploads/1/0/6/5/106535199/nyt_front_page_policy_agendas_codebook.pdf).
+
+```{=html}
+<iframe src="https://isaiahmoligapuletasi.shinyapps.io/nytapp/"
+        width="100%" height="650" style="border:none;"></iframe>
+```

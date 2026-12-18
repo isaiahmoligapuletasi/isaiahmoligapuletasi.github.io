@@ -36,5 +36,8 @@
   },
   "test.qmd": {
     "test.html": "aaa4d971"
+  },
+  "nytshiny.qmd": {
+    "nytshiny.html": "26ea421c"
   }
 }

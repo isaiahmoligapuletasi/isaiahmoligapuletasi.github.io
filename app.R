@@ -1,8 +1,10 @@
 library(shiny)
 library(tidyverse)
+library(RTextTools)
 library(lubridate)
 
-headlines <- read_csv("headlines.csv") |>
+data(NYTimes)
+headlines <- NYTimes |>
   mutate(Year = year(dmy(Date))) |>
   select(Year, Title)
 

@@ -1,0 +1,11 @@
+name: nytapp
+title:
+username: isaiahmoligapuletasi
+account: isaiahmoligapuletasi
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 18628673
+appGuid:
+bundleId: 12965441
+url: https://isaiahmoligapuletasi.shinyapps.io/nytapp/
+version: 1

@@ -15,15 +15,17 @@ website:
         - href: dataviz1.qmd
           text: Number of art pieces across NY transit (2025)
         - href: project2.qmd
-          text: Project 2 - NYT Headline Analysis (1996-2006)
+          text: NYT Headline Analysis (1996-2006)
+        - href: nytshiny.qmd
+          text: (Shiny) NYT Headline Analysis (1996-2006)
         - href: project3.qmd
-          text: Project 3 - Tourism and Weather Analysis
+          text: Tourism and Weather Analysis
         - href: project4.qmd
-          text: Project 4 - Clearview AI 
+          text: Clearview AI 
         - href: project5.qmd
-          text: Project 5 - SQL Analysis of Bay Area Policing Data (2020)
+          text: SQL Analysis of Bay Area Policing Data (2020)
         - href: project6.qmd
-          text: Project 6 - Presentation
+          text: Pomona DS002R Final Presentation (Fall 2026)
 
 format:
   html:

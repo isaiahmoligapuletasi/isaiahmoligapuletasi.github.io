@@ -1,18 +1,23 @@
 ---
 title: "MTA Permanent Art Catalog: Number of art pieces across NY transit (2025)"
-subtitle: "last updated: September 30, 2026"
+subtitle: "last updated: December 18, 2026"
 author: "Isaiah Moliga-Puletasi"
-format: html
-execute: 
+format:
+  html:
+    code-fold: true
+    code-tools: true
+execute:
   warning: false
   message: false
 ---
 Citation: This dataset comes from TidyTuesday's 7-22-25 weekly data challenge, [MTA Permanent Art Collection](https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-07-22/readme.md), curated by Jon Harmon and suggested by Georgios Karamanis. The [data](https://data.ny.gov/resource/4y8j-9pkd) is dervied from State of New York's public data on MTA's art catalog. 
 
-Description: The MTA Permanent Art Collection dataset collects artist, art, and geographic data across NY transit systems to examine its collection of public art. By documenting public art information, NY can examine its relationship to arts and culture, as well as transit infrastructure development.  
+Description: The MTA Permanent Art Collection dataset collects artist, art, and geographic data across NY transit agencies to examine their collection of public art. By documenting public art information, NY can examine its relationship to arts and culture, as well as transit infrastructure development.  
 
+The graph below records data on several transit agencies in New York: B&T (Brooklyn & Queens Transit), LIRR (Long Island Rail Road), Metro-North, MTA Bus Company (Metropolitan Transportation Authority Bus Company), NYCT (New York City Transit), and SIR (Staten Island Railway). The graph shows the total number of art pieces across these transit agencies in 2025.
 
 ```{r}
+#| code-fold: true
 
 library(tidyverse)
 
@@ -32,5 +37,6 @@ new_mta_art |>
         title = "Number of art pieces across NY transit (2025)"
     )
 
-
 ```
+
+Graph Description: NYCT reported the highest number of art pieces across New York transit agencies: 293. NYCT runs New York's subways, buses, and Staten Island Island Railway (a large proportion of public transit in NYC). The lowest number of art pieces was B&T with: 1. 
