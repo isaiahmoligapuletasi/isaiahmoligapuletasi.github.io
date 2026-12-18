@@ -13,7 +13,7 @@ execute:
 
 Data Source: The data come from the [Stanford Open Policing Project](https://openpolicing.stanford.edu/).
 
-Data Citation: Stanford Open Policing Project. (2020). Stanford Computational Policy Lab. [Data] https://openpolicing.stanford.edu/data/. Accessed December 4, 2026.
+Data Citation: Stanford Open Policing Project. (2020). Stanford Computational Policy Lab. [Data](https://openpolicing.stanford.edu/data/). Accessed December 4, 2026.
 
 Data Reference: Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. "A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States." Nature Human Behaviour, 1-10.
 
